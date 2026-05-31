@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#B8960C;
+  --gold-light:#D4AF37;
+  --gold-pale:#F5EFD6;
+  --ink:#1A1208;
+  --ink2:#3D2E0E;
+  --cream:#FDFAF3;
+  --cream2:#F7F1E3;
+  --border:#D4AF3740;
+}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem 3rem;
+  border-bottom:0.5px solid var(--border);
+  background:var(--cream);
+  position:sticky;top:0;z-index:100;
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;letter-spacing:0.15em;color:var(--ink)}
+.logo span{color:var(--gold)}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav ul li a{text-decoration:none;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink2);font-weight:400;transition:color 0.3s}
+nav ul li a:hover{color:var(--gold)}
+.nav-cta{background:var(--ink);color:var(--cream)!important;padding:0.5rem 1.25rem;font-size:0.7rem!important;letter-spacing:0.14em!important;cursor:pointer}
+
+.hero{
+  min-height:88vh;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:0;overflow:hidden;
+}
+.hero-left{
+  padding:5rem 3rem 5rem 4rem;
+  display:flex;flex-direction:column;gap:2rem;
+}
+.hero-tag{
+  font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);font-weight:400;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.hero-tag::before{content:'';width:2rem;height:0.5px;background:var(--gold)}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,4vw,4.2rem);
+  font-weight:300;line-height:1.1;
+  color:var(--ink);
+}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-desc{
+  font-size:0.92rem;line-height:1.8;color:var(--ink2);
+  font-weight:300;max-width:380px;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--ink);color:var(--cream);
+  padding:0.85rem 2rem;font-size:0.72rem;
+  letter-spacing:0.16em;text-transform:uppercase;
+  border:none;cursor:pointer;font-family:'Jost',sans-serif;
+  transition:background 0.3s;
+}
+.btn-primary:hover{background:var(--gold)}
+.btn-outline{
+  background:transparent;color:var(--ink);
+  padding:0.85rem 2rem;font-size:0.72rem;
+  letter-spacing:0.16em;text-transform:uppercase;
+  border:0.5px solid var(--ink);cursor:pointer;font-family:'Jost',sans-serif;
+  transition:all 0.3s;
+}
+.btn-outline:hover{background:var(--ink);color:var(--cream)}
+
+.hero-right{
+  background:var(--cream2);height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:3rem;position:relative;overflow:hidden;
+}
+.hero-right::before{
+  content:'';position:absolute;top:-2rem;right:-2rem;
+  width:14rem;height:14rem;
+  border:0.5px solid var(--border);
+  border-radius:50%;
+}
+.hero-right::after{
+  content:'';position:absolute;bottom:-3rem;left:-3rem;
+  width:18rem;height:18rem;
+  border:0.5px solid var(--border);
+  border-radius:50%;
+}
+.book-mock{
+  position:relative;z-index:2;
+  width:180px;height:240px;
+  background:linear-gradient(135deg,var(--ink) 0%,#2D1F08 100%);
+  box-shadow:8px 8px 0 var(--gold-light),-2px -2px 0 var(--gold);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0.75rem;padding:1.5rem;
+}
+.book-mock .bm-leaf{
+  font-size:2.5rem;color:var(--gold-light);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+}
+.book-mock .bm-title{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold-pale);font-size:1.1rem;
+  text-align:center;font-weight:300;letter-spacing:0.1em;
+}
+.book-mock .bm-divider{width:3rem;height:0.5px;background:var(--gold)}
+.book-mock .bm-sub{
+  font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);font-weight:400;
+}
+.stats-row{
+  display:flex;gap:2.5rem;padding-top:1rem;
+  border-top:0.5px solid var(--border);
+}
+.stat{display:flex;flex-direction:column;gap:0.25rem}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;color:var(--ink);
+}
+.stat-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)}
+
+section{padding:5rem 4rem}
+.section-tag{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.section-tag::before{content:'';width:2rem;height:0.5px;background:var(--gold)}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:300;color:var(--ink);
+  line-height:1.2;margin-bottom:1rem;
+}
+
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;margin-top:3rem;
+  border:0.5px solid var(--border);
+}
+.service-card{
+  padding:2.5rem 2rem;
+  border-right:0.5px solid var(--border);
+  transition:background 0.3s;cursor:default;
+}
+.service-card:last-child{border-right:none}
+.service-card:hover{background:var(--cream2)}
+.service-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;color:var(--border);
+  margin-bottom:1.5rem;
+}
+.service-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:400;color:var(--ink);
+  margin-bottom:0.75rem;
+}
+.service-desc{font-size:0.82rem;line-height:1.8;color:var(--ink2);font-weight:300}
+.service-list{
+  list-style:none;margin-top:1rem;
+  display:flex;flex-direction:column;gap:0.4rem;
+}
+.service-list li{
+  font-size:0.75rem;color:var(--ink2);
+  padding-left:1rem;position:relative;font-weight:300;letter-spacing:0.03em;
+}
+.service-list li::before{
+  content:'—';position:absolute;left:0;color:var(--gold);font-size:0.7rem;
+}
+
+.services-bottom{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+  border-left:0.5px solid var(--border);
+  border-right:0.5px solid var(--border);
+  border-bottom:0.5px solid var(--border);
+}
+.service-card-b{
+  padding:2.5rem 2rem;
+  border-right:0.5px solid var(--border);
+  transition:background 0.3s;cursor:default;
+}
+.service-card-b:last-child{border-right:none}
+.service-card-b:hover{background:var(--cream2)}
+
+.process{background:var(--ink);padding:5rem 4rem}
+.process .section-tag{color:var(--gold)}
+.process .section-tag::before{background:var(--gold)}
+.process .section-title{color:var(--gold-pale)}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:3rem;
+  border-top:0.5px solid #D4AF3730;
+}
+.step{padding:2rem 1.5rem;border-right:0.5px solid #D4AF3730}
+.step:last-child{border-right:none}
+.step-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:300;
+  color:#D4AF3740;margin-bottom:1rem;
+}
+.step-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;color:var(--gold-light);
+  margin-bottom:0.75rem;
+}
+.step-desc{font-size:0.8rem;line-height:1.8;color:#C8B88A;font-weight:300}
+
+.cta-section{
+  background:var(--gold-pale);
+  padding:5rem 4rem;text-align:center;
+  border-top:0.5px solid var(--border);
+}
+.cta-section .section-tag{justify-content:center}
+.cta-section .section-tag::before{display:none}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;color:var(--ink);
+  margin:1rem 0 0.75rem;line-height:1.2;
+}
+.cta-title em{font-style:italic;color:var(--gold)}
+.cta-desc{font-size:0.9rem;color:var(--ink2);margin-bottom:2rem;font-weight:300;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.8}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+}
+.contact-left{padding:4rem;background:var(--cream2)}
+.contact-right{padding:4rem;background:var(--cream)}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.ci-icon{
+  width:2.5rem;height:2.5rem;min-width:2.5rem;
+  border:0.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--gold);
+}
+.ci-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem}
+.ci-val{font-size:0.9rem;color:var(--ink2);font-weight:300}
+
+.form-group{margin-bottom:1.5rem}
+.form-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:0.5rem}
+.form-input{
+  width:100%;padding:0.75rem 1rem;
+  border:0.5px solid #D4AF3760;background:transparent;
+  font-family:'Jost',sans-serif;font-size:0.85rem;color:var(--ink);
+  outline:none;transition:border-color 0.3s;
+}
+.form-input:focus{border-color:var(--gold)}
+.form-textarea{resize:vertical;min-height:100px}
+
+footer{
+  padding:2rem 4rem;background:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-pale);letter-spacing:0.15em}
+.footer-copy{font-size:0.7rem;color:#C8B88A;letter-spacing:0.08em;font-weight:300}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Leaf<span>Mark</span> Publishing</div>
+  <ul>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Process</a></li>
+    <li><a href="#">Portfolio</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Full Publishing Services</div>
+    <h1>Where Words<br>Become <em>Art</em></h1>
+    <p class="hero-desc">From manuscript to masterpiece — we handle every step of your book's journey with precision, elegance, and passion.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="sendPrompt('Leaf Mark Publishing ki services ke baare mein aur detail batao')">Our Services</button>
+      <button class="btn-outline" onclick="sendPrompt('Free mein website kahan host kar saktay hain portfolio ke liye?')">View Portfolio</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">150+</span><span class="stat-label">Books Published</span></div>
+      <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Years Experience</span></div>
+      <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Client Satisfaction</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="book-mock">
+      <div class="bm-leaf">𝓛</div>
+      <div class="bm-title">Your Story,<br>Beautifully<br>Told</div>
+      <div class="bm-divider"></div>
+      <div class="bm-sub">Leaf Mark Publishing</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="section-tag">What We Offer</div>
+  <div class="section-title">Complete Publishing<br>Solutions</div>
+  <div style="font-size:0.88rem;color:var(--ink2);font-weight:300;max-width:520px;line-height:1.8">Every great book deserves exceptional presentation. We provide end-to-end publishing services tailored to your vision.</div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Book Formatting</div>
+      <div class="service-desc">Professional typesetting and layout design for both print and digital formats.</div>
+      <ul class="service-list">
+        <li>Interior layout design</li>
+        <li>Print-ready PDF (KDP, IngramSpark)</li>
+        <li>eBook formatting (ePub, Mobi)</li>
+        <li>Chapter headers & decoratives</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Cover Design</div>
+      <div class="service-desc">Eye-catching covers that capture your story's essence and stand out on shelves.</div>
+      <ul class="service-list">
+        <li>Front, back & spine design</li>
+        <li>Genre-appropriate styling</li>
+        <li>Print & digital versions</li>
+        <li>Unlimited revisions</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Editing Services</div>
+      <div class="service-desc">Polished, publication-ready manuscripts through meticulous editing.</div>
+      <ul class="service-list">
+        <li>Developmental editing</li>
+        <li>Copy editing & proofreading</li>
+        <li>Line editing</li>
+        <li>Grammar & style correction</li>
+      </ul>
+    </div>
+  </div>
+  <div class="services-bottom">
+    <div class="service-card-b">
+      <div class="service-num">04</div>
+      <div class="service-title">Publishing Consultation</div>
+      <div class="service-desc">Expert guidance through self-publishing platforms and strategies to maximize your book's reach and sales.</div>
+    </div>
+    <div class="service-card-b">
+      <div class="service-num">05</div>
+      <div class="service-title">Translation Services</div>
+      <div class="service-desc">Professional Urdu–English and multilingual translation to expand your readership globally.</div>
+    </div>
+    <div class="service-card-b">
+      <div class="service-num">06</div>
+      <div class="service-title">Marketing & Launch</div>
+      <div class="service-desc">Strategic book marketing, author branding, and launch planning to reach your target audience effectively.</div>
+    </div>
+  </div>
+</section>
+
+<div class="process">
+  <div class="section-tag">How It Works</div>
+  <div class="section-title">Our Process</div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Consultation</div>
+      <div class="step-desc">We discuss your manuscript, goals, timeline, and vision in detail to plan the perfect approach.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Production</div>
+      <div class="step-desc">Our expert team begins editing, formatting, and designing your book with meticulous attention.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Review</div>
+      <div class="step-desc">You review all work with full revision rights until every detail meets your satisfaction.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Launch</div>
+      <div class="step-desc">Final files delivered, published on your chosen platforms, and your book reaches the world.</div>
+    </div>
+  </div>
+</div>
+
+<section class="cta-section">
+  <div class="section-tag">Ready to Begin?</div>
+  <div class="cta-title">Let's Publish Your<br><em>Masterpiece</em></div>
+  <p class="cta-desc">Whether you're a first-time author or a seasoned writer, we bring the expertise, creativity, and dedication your book deserves.</p>
+  <div class="cta-btns">
+    <button class="btn-primary" onclick="sendPrompt('Website ko free mein kahan host karun? GitHub Pages ya Netlify?')">Start Your Project ↗</button>
+    <button class="btn-outline" onclick="sendPrompt('Is portfolio website mein kya improvements kar saktay hain?')">View Our Work</button>
+  </div>
+</section>
+
+<div class="contact-grid">
+  <div class="contact-left">
+    <div class="section-tag">Get In Touch</div>
+    <div class="section-title" style="font-size:1.8rem">Let's Talk<br>About Your Book</div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="ci-icon">✉</div>
+        <div><div class="ci-label">Email</div><div class="ci-val">info@leafmarkpublishing.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📱</div>
+        <div><div class="ci-label">WhatsApp</div><div class="ci-val">+92 300 0000000</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🌍</div>
+        <div><div class="ci-label">Based In</div><div class="ci-val">Pakistan · Serving Worldwide</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--ink);margin-bottom:1.5rem">Request a Free Quote</div>
+    <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input type="text" class="form-input" placeholder="Full name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-input" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Service Required</label>
+      <select class="form-input"><option>Book Formatting</option><option>Cover Design</option><option>Editing</option><option>Full Package</option></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tell Us About Your Book</label>
+      <textarea class="form-input form-textarea" placeholder="Genre, word count, deadline..."></textarea>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="sendPrompt('Website mein contact form ko kaise functional banayein?')">Send Enquiry ↗</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">LeafMark Publishing</div>
+  <div class="footer-copy">© 2024 Leaf Mark Publishing · All rights reserved · Pakistan</div>
+</footer>
+
+</body>
+</html>
